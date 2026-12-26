@@ -1,0 +1,7 @@
+data/
+output/
+models/
+config_local.R
+__pycache__/
+.Renviron
+*.xlsx
