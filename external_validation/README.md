@@ -1,9 +1,9 @@
 # External validation of the osmoAutoML urine osmolality models
 
-This folder holds the external validation code for the four published osmoAutoML models (A to D).
+This folder holds the external validation code for our four published osmoAutoML models (A to D).
 Model C is the primary model.
 The reference method is freezing-point osmometry.
-The comparator is the conductivity-based osmolality of the analyzer.
+The models are compared mainly with the conductivity-based osmolality of the analyzer.
 The models are scored without retraining.
 
 ## What is not in this repository

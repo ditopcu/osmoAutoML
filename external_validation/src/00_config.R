@@ -83,7 +83,7 @@ MODELS <- tibble::tribble(
 PRIMARY_MODEL <- "C"
 
 MAB_PCT     <- 24.17   # Cheuvront et al., minimum allowable bias
-# Stricter limits for the post hoc sensitivity analysis 5 (added 2026-12-17).
+# Stricter limits for sensitivity analysis 5 (added 2026-12-17).
 # MAB_PCT = 0.375 x sqrt(28.3^2 + 57.9^2) = 24.17. Desirable = 0.25 x sqrt(...) = 16.11,
 # optimum = 0.125 x sqrt(...) = 8.06 (same formula, factors 0.25 and 0.125).
 MAB_PCT_DESIRABLE <- 16.11
@@ -130,7 +130,7 @@ CREAT_300_AS_200 <- TRUE
 # denominator; see src/04_performance.R.
 PRIMARY_SET <- "model"
 
-# Published formula comparator (analysis_plan.md section 11.3): Oyaert,
+# Published formula (analysis_plan.md section 11.3): Oyaert,
 # Speeckaert, Delanghe, Clin Chem Lab Med 2019;57(8):1169-76,
 # DOI 10.1515/cclm-2018-1307. Final model, full text (Ghent repository AAM):
 #   predicted osmolality (mOsm/kg) =

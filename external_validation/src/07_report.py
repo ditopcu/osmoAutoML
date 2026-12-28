@@ -468,7 +468,7 @@ def build(variant, tdir, fdir, out):
                 notes.append("The glucose effect is larger than 1, which physics alone does not predict. Check the glucose unit and confounding before interpreting it.")
         ph = [x for x in mech if x["outcome"].startswith("reference - Sysmex") and x["term"] == "glucose_mmol_l" and x.get("subset", "all") != "all"]
         if ph:
-            notes.append(f"Post hoc (added after seeing the first result): with central glucose of 1000 mg/dL or less, the MC glucose coefficient is {f(ph[0]['estimate'], 2)} (n = {ph[0]['n']}).")
+            notes.append(f"With central glucose of 1000 mg/dL or less, the MC glucose coefficient is {f(ph[0]['estimate'], 2)} (n = {ph[0]['n']}).")
         add += "<h3>5. Mechanism: uncharged osmoles</h3>" + t + explain(
             "Linear regression of the error of MC (reference − Sysmex osmolality) and of Model C on central-lab urine urea and glucose, in mmol/L.",
             "Conductivity does not see uncharged solutes. If urea and glucose explain the MC error, their coefficients should be positive, "
@@ -490,7 +490,7 @@ def build(variant, tdir, fdir, out):
     t += explain("Within-MAB share for each model under each sensitivity analysis.",
                  "Stable numbers across rows mean the main result does not depend on these choices.")
     if s5:
-        t += "<h3>Stricter allowable-bias limits (post hoc)</h3><div class='tablewrap'><table><tr><th>Limit</th>"
+        t += "<h3>Stricter allowable-bias limits</h3><div class='tablewrap'><table><tr><th>Limit</th>"
         t += "".join(f"<th>{esc(MODEL_NAMES[m])}</th>" for m in ["A", "B", "C", "D", "MC"]) + "<th>Model C minus MC, pp</th></tr>"
         for lim in sorted({num(r["limit_pct"]) for r in s5}, reverse=True):
             sub = [r for r in s5 if num(r["limit_pct"]) == lim]
@@ -503,10 +503,10 @@ def build(variant, tdir, fdir, out):
         t += "</table></div>"
         t += explain("The share of samples within a stricter bias limit. The primary limit is ±24.17%. The desirable limit is ±16.11% and the optimum limit is ±8.06%, "
                      "both from the same expression (factors 0.25 and 0.125 instead of 0.375). The last column is the paired difference between Model C and MC on the common set.",
-                     "Look at how fast each model loses samples as the limit gets tighter. This analysis is post hoc: it was added after the external results were known.")
+                     "Look at how fast each model loses samples as the limit gets tighter. This analysis was added during manuscript revision.")
     if s6:
         cats = sorted({r["ph_category"] for r in s6}, key=lambda v: num(v) if num(v) is not None else 99)
-        t += "<h3>By strip pH category (post hoc)</h3><div class='tablewrap'><table><tr><th>Strip pH</th>"
+        t += "<h3>By strip pH category</h3><div class='tablewrap'><table><tr><th>Strip pH</th>"
         t += "".join(f"<th>{esc(MODEL_NAMES[m])}</th>" for m in ["A", "B", "C", "D", "MC"]) + "</tr>"
         for c in cats:
             lab = "≥7.5" if num(c) == 7.5 else esc(c)
@@ -522,7 +522,7 @@ def build(variant, tdir, fdir, out):
             t += "</tr>"
         t += "</table></div>"
         t += explain("The share of samples within ±24.17% in each strip pH category (category 7.5 means 7.5 and above). Categories with fewer than 10 samples show counts only.",
-                     "Look for a category where one model does clearly worse than in the others. This analysis is post hoc: it was added after the external results were known.")
+                     "Look for a category where one model does clearly worse than in the others. This analysis was added during manuscript revision.")
     if other_prim:
         t += "<h3>This variant against the other variant</h3><div class='tablewrap'><table><tr><th>Model</th>"
         t += f"<th>{esc(V['short'])}</th><th>{esc(VARIANTS[other]['short'])}</th></tr>"

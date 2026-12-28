@@ -13,7 +13,7 @@ display only; the pipeline's own numbers are the single source of truth.
 Style: the figure_style package (not part of this repository). Style 'box',
 academic palette. Role mapping for this paper (CLAUDE.md), fixed:
   highlight = Model C (primary model)
-  base1     = MC, manufacturer calculation (main comparator)
+  base1     = MC, manufacturer calculation (main existing estimate)
   base2     = Models A, B, D (secondary models)
   accent2   = Oyaert 2019 formula
   ci_grey   = confidence intervals, limits of agreement
