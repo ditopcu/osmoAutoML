@@ -68,6 +68,7 @@ Results from the original data therefore differ from the published ones without 
 | `src/04_performance.R` | Performance and agreement |
 | `src/05_additional.R` | Additional analyses |
 | `src/05b_recalibration_coefficients.py` | Recalibration intercept and slope on all samples |
+| `src/05c_recalibrated_classification.R` | Dilute and concentrated urine after recalibration |
 | `src/06_figures.R` | Figures |
 | `src/07_report.py` | HTML report |
 | `src/08_manuscript_tables.py` | Manuscript tables |
