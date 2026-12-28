@@ -375,7 +375,6 @@ def s05_limits_ph(T, label="S5"):
         first = False
     title = f"Supplementary Table {label}. Sensitivity analyses: stricter allowable-bias limits and strip pH category"
     footnote = (
-        "Both analyses were added during manuscript revision. "
         "Cells are the percentage of samples within the limit (95% CI). "
         "All models are on the primary set (all eligible samples, the same for every model). "
         "The allowable-bias limits are the primary \u00b124.17% (0.375 \u00d7 sqrt(28.3\u00b2 + 57.9\u00b2)), "
@@ -599,7 +598,7 @@ def build_legends(T, variant, out_dir):
         ("Supplementary Table S2", "Case-mix.", "Development training set versus external set, standardized differences."),
         ("Supplementary Table S3", "Clinical thresholds, all models.", f"Dilute (<300) and concentrated (>800 mOsm/kg) classification against the reference (n = {Scc_n})."),
         ("Supplementary Table S4", "Subgroups, all models.", "Age, sex, glucosuria, proteinuria, reference osmolality band. Fewer than 10 samples reported as counts only."),
-        ("Supplementary Table S5", "Sensitivity analyses: stricter allowable-bias limits and strip pH category.", "Analyses added during manuscript revision. Within-limit percentage for Models A-D and MC at the primary, desirable and optimum limits (difference Model C minus MC for the limit rows) and by strip pH category.")
+        ("Supplementary Table S5", "Sensitivity analyses: stricter allowable-bias limits and strip pH category.", "Within-limit percentage for Models A-D and MC at the primary, desirable and optimum limits (difference Model C minus MC for the limit rows) and by strip pH category.")
         if ROWS_DISTINCT else
         ("Supplementary Table S5", "Sensitivity analyses.", f"Stricter allowable-bias limits and strip pH category, and in a separate table (S5a) one sample per patient and the headline result for the {VARIANT_WORDS[other]} analysis."),
         ("Supplementary Table S6", "Linear recalibration.", "10-fold cross-validation repeated 20 times."),

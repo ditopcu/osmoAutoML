@@ -503,7 +503,7 @@ def build(variant, tdir, fdir, out):
         t += "</table></div>"
         t += explain("The share of samples within a stricter bias limit. The primary limit is ±24.17%. The desirable limit is ±16.11% and the optimum limit is ±8.06%, "
                      "both from the same expression (factors 0.25 and 0.125 instead of 0.375). The last column is the paired difference between Model C and MC on the common set.",
-                     "Look at how fast each model loses samples as the limit gets tighter. This analysis was added during manuscript revision.")
+                     "Look at how fast each model loses samples as the limit gets tighter.")
     if s6:
         cats = sorted({r["ph_category"] for r in s6}, key=lambda v: num(v) if num(v) is not None else 99)
         t += "<h3>By strip pH category</h3><div class='tablewrap'><table><tr><th>Strip pH</th>"
@@ -522,7 +522,7 @@ def build(variant, tdir, fdir, out):
             t += "</tr>"
         t += "</table></div>"
         t += explain("The share of samples within ±24.17% in each strip pH category (category 7.5 means 7.5 and above). Categories with fewer than 10 samples show counts only.",
-                     "Look for a category where one model does clearly worse than in the others. This analysis was added during manuscript revision.")
+                     "Look for a category where one model does clearly worse than in the others.")
     if other_prim:
         t += "<h3>This variant against the other variant</h3><div class='tablewrap'><table><tr><th>Model</th>"
         t += f"<th>{esc(V['short'])}</th><th>{esc(VARIANTS[other]['short'])}</th></tr>"
