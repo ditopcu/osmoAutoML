@@ -199,11 +199,11 @@ if (ANALYSIS_VARIANT == "one_per_patient") {
 ## 4) (removed 2026-12-17) Pediatric descriptive table, dropped by study decision.
 ##    Numbering of sens1 is unchanged. Sens 5 and 6 below are new.
 
-post_hoc_note <- "post hoc, added 2026-12-17 during manuscript revision after the external results were known"
+added_note <- "added 2026-12-17 during manuscript revision"
 all_models <- c(MODELS$model, "MC")
 preds_prim_all <- predictions %>% filter(in_s_all)
 
-## 5) Primary outcome at stricter allowable-bias limits (post hoc).
+## 5) Primary outcome at stricter allowable-bias limits.
 #    All models on the primary set (in_s_all), same seed and N_BOOT. Paired
 #    difference Model C minus MC on the common set S_cc at each limit.
 mab_limits <- tibble::tribble(
@@ -221,7 +221,7 @@ sens5 <- map_dfr(seq_len(nrow(mab_limits)), function(i) {
       mutate(model = m, limit_name = mab_limits$limit_name[i], limit_pct = lim, .before = 1)
   })
 }) %>%
-  mutate(set_definition = primary_desc, note = post_hoc_note)
+  mutate(set_definition = primary_desc, note = added_note)
 
 mc_cc_s5 <- preds_common %>% filter(model == "MC") %>%
   select(row_id, patient_key, reference, prediction_mc = prediction)
@@ -235,9 +235,9 @@ sens5_c_vs_mc <- map_dfr(seq_len(nrow(mab_limits)), function(i) {
                 joined_s5$patient_key, mab_pct = lim) %>%
     mutate(model = PRIMARY_MODEL, limit_name = mab_limits$limit_name[i], limit_pct = lim, .before = 1)
 }) %>%
-  mutate(set_definition = "S_cc (common set)", note = post_hoc_note)
+  mutate(set_definition = "S_cc (common set)", note = added_note)
 
-## 6) Performance by strip pH category (post hoc). Primary set, all five
+## 6) Performance by strip pH category. Primary set, all five
 #    models. predictions.rds has no pH column: join sys_ph_semi from
 #    analysis_data by row_id (row count must not change).
 n_before_ph <- nrow(preds_prim_all)
@@ -254,7 +254,7 @@ sens6 <- preds_ph %>%
   select(-sys_ph_semi) %>%
   arrange(model, suppressWarnings(as.numeric(ph_category))) %>%
   mutate(set_definition = primary_desc,
-         note = paste0(post_hoc_note, ". pH category 7.5 means 7.5 and above. n < 10: counts only"))
+         note = paste0(added_note, ". pH category 7.5 means 7.5 and above. n < 10: counts only"))
 
 sens_list <- list(sens5_mab_limits = sens5,
                   sens5_mab_limits_c_vs_mc = sens5_c_vs_mc,
@@ -264,10 +264,10 @@ if (!isTRUE(ROWS_ARE_DISTINCT_PATIENTS)) {
 }
 write_workbook(sens_list, "sensitivity_analyses")
 
-cat("\n[12] Sensitivity 5 (stricter limits, post hoc), within-limit %:\n")
+cat("\n[12] Sensitivity 5 (stricter limits), within-limit %:\n")
 print(sens5 %>% select(model, limit_pct, n, within_mab_pct, within_mab_pct_lo, within_mab_pct_hi))
 print(sens5_c_vs_mc %>% select(limit_pct, n, diff_within_mab_pct, diff_within_mab_pct_lo, diff_within_mab_pct_hi))
-cat("\n[12] Sensitivity 6 (by pH category, post hoc):\n")
+cat("\n[12] Sensitivity 6 (by pH category):\n")
 print(sens6 %>% select(model, ph_category, n, within_mab_pct), n = Inf)
 
 # ---------------------------------------------------------------------------

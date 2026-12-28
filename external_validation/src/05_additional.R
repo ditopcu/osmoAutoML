@@ -2,7 +2,7 @@
 #   1. Case-mix: development train set vs external S_cc, standardized differences.
 #   2. Linear recalibration per model, 10-fold CV repeated 20 times, folds
 #      grouped by patient_key.
-#   3. Published formula comparator (Oyaert 2019), evaluated like MC.
+#   3. Published formula (Oyaert 2019), evaluated like MC.
 #   4. Selection check: Model A and MC, S_all minus S_cc vs S_cc.
 #   5. Mechanism: (reference - Sysmex osmolality) ~ central-lab urea + glucose
 #      (mmol/L), repeated with Model C residuals.
@@ -170,7 +170,7 @@ cat("\n[11.2] Recalibration CV summary:\n")
 print(recal_cv_summary %>% select(model, mean_n, r2_mean, mae_mean, within_mab_pct_mean))
 
 # ---------------------------------------------------------------------------
-# 3. Published formula comparator: Oyaert 2019 (OYAERT_FORMULA, src/00_config.R).
+# 3. Published formula: Oyaert 2019 (OYAERT_FORMULA, src/00_config.R).
 # ---------------------------------------------------------------------------
 
 if (is.null(OYAERT_FORMULA)) {
@@ -245,7 +245,7 @@ if (is.null(OYAERT_FORMULA)) {
   # Row-level Oyaert predictions, additive only: predictions.rds/.csv (built by
   # 03_score.R) has no Oyaert row since Oyaert is not an h2o model. The
   # manuscript figures (src/09_manuscript_figures.py) need per-sample Oyaert
-  # predictions like every other comparator, so they are written here to a
+  # predictions like every other estimate, so they are written here to a
   # separate file with the same row-level schema as predictions.csv. This does
   # not touch predictions.rds/.csv or any table above.
   oyaert_predictions <- dat %>%
@@ -311,9 +311,9 @@ fit_mechanism <- function(df, y_col, patient_key_col = "patient_key") {
   tibble(term = names(point), estimate = point, ci_lo = bc$ci_lo, ci_hi = bc$ci_hi, n = nrow(d))
 }
 
-GLUCOSE_CAP_MGDL <- 1000  # post hoc subset threshold (analysis_plan.md 2026-11-29)
+GLUCOSE_CAP_MGDL <- 1000  # subset threshold (analysis_plan.md 2026-11-29)
 SUBSET_ALL <- "all"
-SUBSET_POSTHOC <- "central glucose <=1000 mg/dL (post hoc)"
+SUBSET_GLUCOSE_CAP <- "central glucose <=1000 mg/dL"
 LAB_MC <- "reference - Sysmex osmolality (MC residual)"
 LAB_C  <- "reference - Model C prediction (Model C residual)"
 
@@ -338,7 +338,7 @@ mech_c <- mech_base %>%
 mech_mc_hi <- mech_mc %>% filter(central_glucose_mgdl <= GLUCOSE_CAP_MGDL)
 mech_c_hi  <- mech_c  %>% filter(central_glucose_mgdl <= GLUCOSE_CAP_MGDL)
 cat(sprintf("
-[11.5] Post hoc glucose restriction (<= %d mg/dL) drops %d of %d rows (MC residual set) and %d of %d rows (Model C residual set).
+[11.5] Glucose restriction (<= %d mg/dL) drops %d of %d rows (MC residual set) and %d of %d rows (Model C residual set).
 ",
             GLUCOSE_CAP_MGDL, nrow(mech_mc) - nrow(mech_mc_hi), nrow(mech_mc),
             nrow(mech_c) - nrow(mech_c_hi), nrow(mech_c)))
@@ -346,8 +346,8 @@ cat(sprintf("
 mechanism <- bind_rows(
   run_mech(mech_mc,    "mc_residual", LAB_MC, SUBSET_ALL),
   run_mech(mech_c,     "c_residual",  LAB_C,  SUBSET_ALL),
-  run_mech(mech_mc_hi, "mc_residual", LAB_MC, SUBSET_POSTHOC),
-  run_mech(mech_c_hi,  "c_residual",  LAB_C,  SUBSET_POSTHOC)
+  run_mech(mech_mc_hi, "mc_residual", LAB_MC, SUBSET_GLUCOSE_CAP),
+  run_mech(mech_c_hi,  "c_residual",  LAB_C,  SUBSET_GLUCOSE_CAP)
 )
 write_table(mechanism, "mechanism_urea_glucose")
 

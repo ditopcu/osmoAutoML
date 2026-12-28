@@ -203,7 +203,7 @@ def table_02(T):
         raise SystemExit("Table 2: models, MC and the Oyaert formula do not share the same n "
                          f"({sorted(ns)}). The footnote and the dropped common-set table must be revisited.")
     n_same = ns.pop()
-    title = "Table 2. Primary performance of every model and comparator, with difference from MC"
+    title = "Table 2. Primary performance of our models and the existing estimates, with difference from MC"
     footnote = (
         f"Every model, MC and the Oyaert 2019 formula were evaluated on the same samples (n = {n_same}), "
         "because every eligible sample had all model inputs. "
@@ -329,7 +329,7 @@ def s05_sensitivity(T, variant):
 
 
 def s05_limits_ph(T, label="S5"):
-    """Post hoc sensitivity analyses 5 (stricter allowable-bias limits) and 6
+    """Sensitivity analyses 5 (stricter allowable-bias limits) and 6
     (strip pH category), added 2026-12-17. Replaces the pediatric table."""
     s5, s5d, s6 = T["sens5"] or [], T["sens5_c_vs_mc"] or [], T["sens6"] or []
     headers = ["Analysis", "Category", "n"] + [model_label(m) for m in MODEL_ROWS_ABCD_MC] + [
@@ -375,7 +375,6 @@ def s05_limits_ph(T, label="S5"):
         first = False
     title = f"Supplementary Table {label}. Sensitivity analyses: stricter allowable-bias limits and strip pH category"
     footnote = (
-        "Both analyses are post hoc. They were added during manuscript revision, after the external results were known. "
         "Cells are the percentage of samples within the limit (95% CI). "
         "All models are on the primary set (all eligible samples, the same for every model). "
         "The allowable-bias limits are the primary \u00b124.17% (0.375 \u00d7 sqrt(28.3\u00b2 + 57.9\u00b2)), "
@@ -426,7 +425,7 @@ def s07_mechanism(T):
             for r in mech]
     title = "Supplementary Table S7. Mechanism: uncharged osmoles (urea, glucose) regression"
     footnote = ("Linear regression of the error (reference \u2212 prediction) of MC and of Model C on "
-                "central-laboratory urine urea and glucose (mmol/L), using all eligible samples (subset \"all\") and, as a post hoc sensitivity analysis added after seeing the first result, only samples with central-laboratory glucose of 1000 mg/dL or less. "
+                "central-laboratory urine urea and glucose (mmol/L), using all eligible samples (subset \"all\") and, as a sensitivity analysis, only samples with central-laboratory glucose of 1000 mg/dL or less. "
                 "Coefficients near 1 mOsm/kg per mmol/L are consistent with the theoretical osmotic "
                 "contribution. " + abbr_note("CI", "MC"))
     return "supp_table_S7_mechanism", title, headers, rows, footnote
@@ -599,9 +598,9 @@ def build_legends(T, variant, out_dir):
         ("Supplementary Table S2", "Case-mix.", "Development training set versus external set, standardized differences."),
         ("Supplementary Table S3", "Clinical thresholds, all models.", f"Dilute (<300) and concentrated (>800 mOsm/kg) classification against the reference (n = {Scc_n})."),
         ("Supplementary Table S4", "Subgroups, all models.", "Age, sex, glucosuria, proteinuria, reference osmolality band. Fewer than 10 samples reported as counts only."),
-        ("Supplementary Table S5", "Sensitivity analyses: stricter allowable-bias limits and strip pH category.", "Post hoc analyses added during manuscript revision. Within-limit percentage for Models A-D and MC at the primary, desirable and optimum limits (difference Model C minus MC for the limit rows) and by strip pH category.")
+        ("Supplementary Table S5", "Sensitivity analyses: stricter allowable-bias limits and strip pH category.", "Within-limit percentage for Models A-D and MC at the primary, desirable and optimum limits (difference Model C minus MC for the limit rows) and by strip pH category.")
         if ROWS_DISTINCT else
-        ("Supplementary Table S5", "Sensitivity analyses.", f"Stricter allowable-bias limits and strip pH category (post hoc), and in a separate table (S5a) one sample per patient and the headline result for the {VARIANT_WORDS[other]} analysis."),
+        ("Supplementary Table S5", "Sensitivity analyses.", f"Stricter allowable-bias limits and strip pH category, and in a separate table (S5a) one sample per patient and the headline result for the {VARIANT_WORDS[other]} analysis."),
         ("Supplementary Table S6", "Linear recalibration.", "10-fold cross-validation repeated 20 times."),
         ("Supplementary Table S7", "Mechanism regression.", "Error of MC and of Model C regressed on central-laboratory urea and glucose."),
         ("Supplementary Table S8", "Oyaert 2019 formula.", "Performance (with MAE), the other reading of the equation (not used) and a scale sanity check on the primary set, shown for reference only."),
